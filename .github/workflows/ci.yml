@@ -70,9 +70,14 @@ jobs:
 
       - name: Deploy to Server
         run: |
-          ssh -o StrictHostKeyChecking=no ${{ secrets.SSH_USER }}@${{ secrets.SERVER_IP }} << 'EOF'
+          ssh -o StrictHostKeyChecking=no ${{ secrets.SSH_USER }}@${{ secrets.SERVER_IP }} bash -s << 'EOF'
+            set -e
             docker pull ${{ secrets.DOCKER_HUB_USERNAME }}/my_website:${{ github.sha }}
             docker stop my_website || true
             docker rm my_website || true
-            docker run -d --name my_website -p 80:8000 ${{ secrets.DOCKER_HUB_USERNAME }}/my_website:${{ github.sha }}
+            docker run -d --name my_website \
+              --restart unless-stopped \
+              -p 80:8000 \
+              ${{ secrets.DOCKER_HUB_USERNAME }}/my_website:${{ github.sha }}
+            docker image prune -f
           EOF
