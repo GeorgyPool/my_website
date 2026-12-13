@@ -46,5 +46,6 @@ jobs:
     steps:
       - name: restart docker compose
         run: |
+          cd /home/test/my_website/
           docker compose restart
   
