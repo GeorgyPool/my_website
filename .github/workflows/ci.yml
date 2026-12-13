@@ -73,9 +73,10 @@ jobs:
           ssh -o StrictHostKeyChecking=no ${{ secrets.SSH_USER }}@${{ secrets.SERVER_IP }} << 'EOF'
             docker pull ${{ secrets.DOCKER_HUB_USERNAME }}/my_website:${{ github.sha }}
             docker stop my_website || true
+            docker rm my_website || true
+            cd /home/test/my_website/docker-compose.yml
             docker compose down
             docker compose rm -a
-            docker rm my_website || true
             docker compose up -d --build my_website
           EOF
   
