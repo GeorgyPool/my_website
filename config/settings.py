@@ -35,7 +35,7 @@ SECRET_KEY = os.getenv("SECRET_KEY")
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True if os.getenv("DEBUG") == "True" else False
 
-ALLOWED_HOSTS = ["153.51.182.8"]
+ALLOWED_HOSTS = ["http://153.51.182.8"]
 
 # Application definition
 
