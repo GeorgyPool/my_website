@@ -39,44 +39,12 @@ jobs:
           POSTGRES_PORT: POSTGRES_PORT
         run: python manage.py test
 
-
-
-  build:
+  deploy:
     runs-on: ubuntu-latest
     needs: test
 
     steps:
-      - name: Check out code
-        uses: actions/checkout@v3
-
-      - name: Log in to Docker Hub
-        run: echo ${{ secrets.DOCKER_HUB_ACCESS_TOKEN }} | docker login -u ${{ secrets.DOCKER_HUB_USERNAME }} --password-stdin
-
-      - name: Build Docker image
-        run: docker build -t ${{ secrets.DOCKER_HUB_USERNAME }}/my_website:${{ github.sha }} .
-
-      - name: Push Docker image to Docker Hub
-        run: docker push ${{ secrets.DOCKER_HUB_USERNAME }}/my_website:${{ github.sha }}
-
-  deploy:
-    runs-on: ubuntu-latest
-    needs: build
-
-    steps:
-      - name: Set up SSH
-        uses: webfactory/ssh-agent@v0.10.0
-        with:
-          ssh-private-key: ${{ secrets.SSH_KEY }}
-
-      - name: Deploy to Server
+      - name: restart docker compose
         run: |
-          ssh -o StrictHostKeyChecking=no ${{ secrets.SSH_USER }}@${{ secrets.SERVER_IP }} << 'EOF'
-            docker pull ${{ secrets.DOCKER_HUB_USERNAME }}/my_website:${{ github.sha }}
-            docker stop my_website || true
-            docker rm my_website || true
-            cd /home/test/my_website/
-            docker compose down
-            docker compose rm -a
-            docker compose up -d --build
-          EOF
+          docker compose restart
   
