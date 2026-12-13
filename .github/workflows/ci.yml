@@ -77,6 +77,6 @@ jobs:
             cd /home/test/my_website/
             docker compose down
             docker compose rm -a
-            docker compose up -d --build my_website
+            docker compose up -d --build
           EOF
   
