@@ -73,6 +73,7 @@ jobs:
             docker stop my_website || true
             docker rm my_website || true
             cd my_website/
+            git pull
             docker compose down
             docker compose up -d --build
           EOF
