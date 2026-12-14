@@ -78,8 +78,8 @@ jobs:
         run: |
           ssh -o StrictHostKeyChecking=no ${{ secrets.SSH_USER }}@${{ secrets.SERVER_IP }} << EOF
             cd my_website/
-            git pull origin main
-            docker compose pull
+            git pull
+            docker compose down
             docker compose up -d
             docker image prune -f
           EOF
