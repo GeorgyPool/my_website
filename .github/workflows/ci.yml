@@ -41,6 +41,7 @@ jobs:
 
   build:
     runs-on: ubuntu-latest
+    needs: test
 
     steps:
       - name: Check out code
@@ -57,7 +58,7 @@ jobs:
 
   deploy:
     runs-on: ubuntu-latest
-    needs: [test, build]
+    needs: build
 
     steps:
       - name: Set up SSH
@@ -68,7 +69,7 @@ jobs:
       - name: Deploy to Server
         run: |
           ssh -o StrictHostKeyChecking=no ${{ secrets.SSH_USER }}@${{ secrets.SERVER_IP }} << 'EOF'
-            docker pull ${{ secrets.DOCKER_HUB_USERNAME }}/my_website:${{ github.sha }}
+            docker pull ${{ secrets.DOCKER_HUB_USERNAME }}my_website/:${{ github.sha }}
             docker stop my_website || true
             docker rm my_website || true
             docker compose down
