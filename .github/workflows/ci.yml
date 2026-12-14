@@ -72,6 +72,7 @@ jobs:
             docker pull ${{ secrets.DOCKER_HUB_USERNAME }}my_website/:${{ github.sha }}
             docker stop my_website || true
             docker rm my_website || true
+            cd my_website/
             docker compose down
             docker compose up -d --build
           EOF
